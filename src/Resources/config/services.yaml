@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
 parameters:
 
 services:
@@ -19,6 +20,8 @@ services:
 
   keycloak.typo3.com.token_service:
     class: T3G\Bundle\Keycloak\Service\TokenService
+    arguments:
+      $clientId: '%t3g_keycloak.keycloak.clientId%'
 
   T3G\Bundle\Keycloak\Service\OpenIdService:
     class: T3G\Bundle\Keycloak\Service\OpenIdService

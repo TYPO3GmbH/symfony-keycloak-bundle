@@ -27,8 +27,8 @@ class KeyCloakUserProvider implements UserProviderInterface
 
     /**
      * @param string $identifier
-     * @param array $keycloakGroups
-     * @param array $scopes
+     * @param array $keycloakGroups The realm roles, mapped by role_mapping
+     * @param array $scopes Symfony roles added as they are: the scopes (ROLE_SCOPE_*) and the client roles (ROLE_CLIENT_*)
      * @param string|null $email
      * @param string|null $fullName
      * @param bool $fresh

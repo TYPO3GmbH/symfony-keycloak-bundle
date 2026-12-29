@@ -67,12 +67,13 @@ class KeyCloakAuthenticator extends OAuth2Authenticator implements Authenticatio
         $this->session->set(self::SESSION_KEYCLOAK_ACCESS_TOKEN, $accessToken);
         $userData = $this->tokenService->fetchUserData();
         $preferredUsername = strtolower($userData['preferred_username']);
+        $additionalRoles = array_merge($this->tokenService->getScopes(), $this->tokenService->getClientRoles($userData));
 
         return new SelfValidatingPassport(
             new UserBadge($preferredUsername, fn () => $this->userProvider->loadUserByIdentifier(
                 $preferredUsername,
                 $userData['realm_access']['roles'] ?? [],
-                $this->tokenService->getScopes(),
+                $additionalRoles,
                 $userData['email'] ?? null,
                 $userData['name'] ?? null,
                 true
