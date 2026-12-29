@@ -91,6 +91,32 @@ t3g_keycloak:
             my-role: ROLE_ADMIN
 ```
 
+### Client roles
+
+The client roles of the configured `clientId` become roles prefixed with `ROLE_CLIENT_`. The rest of the name is
+uppercased, and `.` and `-` become `_`:
+
+| Client role     | Symfony role                |
+|-----------------|-----------------------------|
+| `feature.suite` | `ROLE_CLIENT_FEATURE_SUITE` |
+| `beta-tester`   | `ROLE_CLIENT_BETA_TESTER`   |
+| `admin`         | `ROLE_CLIENT_ADMIN`         |
+
+```php
+if ($this->isGranted('ROLE_CLIENT_FEATURE_SUITE')) {
+    // ...
+}
+```
+
+Client roles of other clients are ignored. `role_mapping` does not apply to client roles.
+
+The bundle reads realm and client roles from the userinfo response. By default, Keycloak adds them only to the access
+token and to token introspection. Turn on *Add to userinfo* for the *client roles* mapper of the `roles` client scope
+(*Client scopes* > *roles* > *Mappers*). Do the same for the *realm roles* mapper if you use `role_mapping`. To change
+only your own client, add a *User Client Role* mapper with *Add to userinfo* to the client's dedicated scope instead.
+
+The roles are read once, at login. After a role changes in Keycloak, the user has to log out and log in again.
+
 ### Routes
 ```yaml
 t3g_keycloak:
